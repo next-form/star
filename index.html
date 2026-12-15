@@ -2,6 +2,73 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16781270486"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16781270486');
+
+  (function() {
+    var TARGET_TIME = 180000;
+    var STORAGE_TIME_KEY = 'ads_stay_ms';
+    var STORAGE_SENT_KEY = 'ads_stay_sent';
+
+    var baseTime = Number(sessionStorage.getItem(STORAGE_TIME_KEY) || 0);
+    var staySent = sessionStorage.getItem(STORAGE_SENT_KEY) === '1';
+    var pageStart = Date.now();
+
+    if (window.location.pathname.indexOf('/price') !== -1) {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-16781270486/o4ziCKDI2swdENa798E-'
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      var link = e.target.closest('a[href*="open.kakao.com"]');
+      if (link) {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-16781270486/ULcwCOL34MwdENa798E-',
+          'transport_type': 'beacon'
+        });
+      }
+    });
+
+    function saveElapsedTime() {
+      if (staySent) return;
+      var now = Date.now();
+      baseTime += (now - pageStart);
+      pageStart = now;
+      sessionStorage.setItem(STORAGE_TIME_KEY, String(baseTime));
+    }
+
+    function fireStayConversion() {
+      if (staySent) return;
+      staySent = true;
+      sessionStorage.setItem(STORAGE_SENT_KEY, '1');
+      gtag('event', 'conversion', {
+        'send_to': 'AW-16781270486/FAlNCNnj2cwdENa798E-'
+      });
+    }
+
+    if (!staySent) {
+      var remaining = TARGET_TIME - baseTime;
+      if (remaining <= 0) {
+        fireStayConversion();
+      } else {
+        setTimeout(fireStayConversion, remaining);
+      }
+
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') {
+          saveElapsedTime();
+        }
+      });
+
+      window.addEventListener('pagehide', saveElapsedTime);
+    }
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="naver-site-verification" content="eecc494c87ec9cd677f223db69e3ec8777a292c9"/>
 <meta name="google-site-verification" content="yJz1wdR5ow8g9-YRGWCGa-DvFgn9Tk2_HfXYI9Gba-8" />
