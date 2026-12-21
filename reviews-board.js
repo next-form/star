@@ -27,14 +27,10 @@
 
     const search = document.getElementById("gdBoardSearch");
     const nav = document.getElementById("gdBoardPagination");
-    const count = document.getElementById("gdBoardMatch");
-    const total = document.getElementById("gdBoardTotal");
     const empty = document.getElementById("gdBoardEmpty");
 
     let page = 1;
     const size = 10;
-
-    if (total) total.textContent = items.length;
 
     function el(tag, cls, value) {
       const e = document.createElement(tag);
@@ -52,7 +48,6 @@
           .includes(q)
       );
 
-      if (count) count.textContent = filtered.length;
       if (empty) empty.hidden = filtered.length !== 0;
 
       const pages = Math.max(1, Math.ceil(filtered.length / size));
@@ -102,7 +97,7 @@
           page = n;
           draw();
 
-          document.querySelector(".gd-review-board-toolbar")
+          document.querySelector(".gd-review-board-heading, .gd-review-board-toolbar")
             ?.scrollIntoView({
               behavior: "smooth",
               block: "start"
@@ -131,7 +126,6 @@
       });
     }
 
-    console.log("후기 게시글 데이터:", items.length, "건");
     draw();
   }
 
